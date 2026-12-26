@@ -6,10 +6,6 @@
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --danger: #ef4444;
-  --danger-hover: #dc2626;
-  --success: #22c55e;
   --sidebar-width: 240px;
   --sidebar-collapsed: 72px;
 }
@@ -171,7 +167,7 @@ body {
   font-weight: 600;
 }
 
-/* ---------- Dashboard Grid & Cards ---------- */
+/* ---------- Dashboard Grid---------- */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
