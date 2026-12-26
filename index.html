@@ -1,27 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Journal Recorder</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Studio Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>Video Journal Recorder</h1>
+  <div class="app-layout">
+    <!-- Collapsible Side Navigation -->
+    <aside class="sidenav" id="sidenav" aria-label="Main navigation">
+      <div class="sidenav-header">
+        <span class="brand-text">Studio</span>
+        <button
+          type="button"
+          class="toggle-btn"
+          id="toggleBtn"
+          aria-label="Collapse sidebar"
+          aria-expanded="true"
+          aria-controls="sidenav"
+        >
+          <svg
+            class="toggle-icon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
 
-    <video id="preview" autoplay muted playsinline></video>
+      <nav class="nav-links">
+        <a href="#" class="nav-item active" aria-current="page">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
 
-    <p id="status" role="status" aria-live="polite">Ready to start camera.</p>
+        <a href="#recordings" class="nav-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+          <span class="nav-label">Recordings</span>
+        </a>
 
-    <div>
-      <button id="recordBtn" type="button">Record</button>
-      <button id="stopBtn" type="button" disabled>Stop</button>
-      <button id="downloadBtn" type="button" disabled>Download</button>
-    </div>
-  </main>
+        <a href="#notes" class="nav-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span class="nav-label">Logs</span>
+        </a>
 
-  <script src="script.js"></script>
+        <a href="#settings" class="nav-item">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Dashboard</h1>
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          Standby
+        </span>
+      </header>
+
+      <section class="dashboard-grid">
+        <!-- Camera Preview Card -->
+        <div class="card preview-card">
+          <div class="card-header">
+            <h2>Live Camera</h2>
+            <span class="timer">00:00</span>
+          </div>
+
+          <div class="video-wrapper">
+            <video id="preview" autoplay playsinline muted></video>
+            <span class="preview-placeholder">Camera preview area</span>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn btn-record" id="startBtn">Start Recording</button>
+            <button type="button" class="btn btn-secondary" id="stopBtn" disabled>Stop</button>
+            <button type="button" class="btn btn-primary" id="downloadBtn" disabled>Download</button>
+          </div>
+        </div>
+
+        <!-- Side Panel -->
+        <div class="side-panel">
+          <div class="card" id="status">
+            <h2>Session Overview</h2>
+            <div class="stat-list">
+              <div class="stat-row">
+                <span class="stat-label">Camera</span>
+                <span class="stat-value">Not connected</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Microphone</span>
+                <span class="stat-value">Not connected</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Saved Clips</span>
+                <span class="stat-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="recordings">
+            <h2>Recent Recordings</h2>
+            <p class="empty-state">Your saved clips will appear here once recording is wired up.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Keep JavaScript in its own separate file -->
+  <script src="script.js" defer></script>
 </body>
 </html>
-
